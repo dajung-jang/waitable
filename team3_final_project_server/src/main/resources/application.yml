@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: team3_final_project_server
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  datasource:
+    hikari:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: jdbc:mysql://58.239.58.243:3306/java503_team3_final_db?characterEncoding=UTF-8&serverTimezone=UTC
+      username: java503_team3_final
+      password: java503_team3_final_1234
+      connection-test-query: SELECT 1
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000         # 10분
+      max-lifetime: 1800000        # 30분 (MySQL 서버의 wait_timeout보다 짧게!)
+      connection-timeout: 30000    # 커넥션 가져오기 최대 대기 시간 (30초)
+      validation-timeout: 5000     # 커넥션 검증 최대 시간 (5초)
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  issuer: jwttoken@bitc.ac.kr
+  secret_key: bisper-jwt-test-token-secret-key

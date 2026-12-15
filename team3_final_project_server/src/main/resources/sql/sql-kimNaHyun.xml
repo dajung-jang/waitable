@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.team3_final_project_server.KimNaHyun.KNHMapper">
+
+  <insert id="updateRsvDate"
+          parameterType="com.example.team3_final_project_server.dto.ReservationDTO">
+    INSERT INTO reservation (user_idx, res_idx, rsv_people, rsv_man, rsv_woman, rsv_baby, rsv_date, rsv_time )
+    VALUES ( #{userIdx}, #{resIdx}, #{rsvPeople}, #{rsvMan}, #{rsvWoman}, #{rsvBaby}, #{rsvDate}, #{rsvTime});
+  </insert>
+
+  <select id="getAllMenus" resultType="com.example.team3_final_project_server.dto.MenuDTO" parameterType="int">
+    SELECT menu_idx, res_idx, menu_name, menu_price, menu_explanation, menu_image
+    FROM menu
+    WHERE res_idx = #{resIdx}
+    and menu_hidden !=1
+    and menu_sold_out !=1
+    order by menu_sort;
+  </select>
+
+  <select id="getResIdx" resultType="com.example.team3_final_project_server.dto.ReservationDTO" parameterType="int">
+    SELECT reservation_idx
+    FROM reservation
+    WHERE user_idx = #{userIdx} AND res_idx = #{resIdx} AND rsv_date = #{rsvDate} AND rsv_time = #{rsvTime}
+    LIMIT 1
+  </select>
+
+  <select id="updateRsvMenu" resultType="com.example.team3_final_project_server.dto.MenuDTO" parameterType="int">
+    SELECT menu_idx, res_idx, menu_name, menu_price, menu_explanation, menu_image
+    FROM menu
+    WHERE res_idx = #{resIdx}
+  </select>
+
+  <select id="selectResReserveTime" parameterType="int" resultType="string">
+    SELECT res_reserve_time
+    FROM restaurant
+    WHERE res_idx = #{resIdx}
+  </select>
+
+  <insert id="insertReview" parameterType="com.example.team3_final_project_server.dto.ReviewDTO"  useGeneratedKeys="true" keyProperty="reviewIdx">
+    INSERT INTO review (
+    user_idx,
+    res_idx,
+    review_rating,
+    review_content,
+    review_write_date,
+    review_image_1,
+    review_image_2,
+    review_image_3
+    ) VALUES (
+    #{userIdx},
+    #{resIdx},
+    #{reviewRating},
+    #{reviewContent},
+    #{reviewWriteDate},
+    #{reviewImage1},
+    #{reviewImage2},
+    #{reviewImage3}
+    );
+  </insert>
+
+  <select id="getReviews" resultType="com.example.team3_final_project_server.dto.ReviewDTO" parameterType="int">
+    SELECT
+    r.review_idx,
+    r.review_rating,
+    r.review_content,
+    r.review_write_date,
+    r.review_image_1,
+    res.res_name
+    FROM
+    review r
+    JOIN
+    restaurant res ON r.res_idx = res.res_idx
+    WHERE
+    r.user_idx = #{userIdx}
+    ORDER BY
+    r.review_write_date DESC
+  </select>
+
+  <select id="getReviewDetail" resultType="com.example.team3_final_project_server.dto.ReviewDTO" parameterType="int">
+    SELECT
+    r.review_idx,
+    r.review_rating,
+    r.review_content,
+    r.review_write_date,
+    r.review_image_1,
+    r.review_image_2,
+    r.review_image_3,
+    r.res_idx
+    FROM
+    review r
+    WHERE
+    r.review_idx = #{reviewIdx}
+  </select>
+
+  <update id="updateReview" parameterType="com.example.team3_final_project_server.dto.ReviewDTO">
+    UPDATE review
+    SET
+    review_rating = #{reviewRating},
+    review_content = #{reviewContent},
+    review_write_date = #{reviewWriteDate},
+    review_image_1 = #{reviewImage1},
+    review_image_2 = #{reviewImage2},
+    review_image_3 = #{reviewImage3}
+    WHERE
+    review_idx = #{reviewIdx}
+  </update>
+
+  <delete id="deleteReview" parameterType="int">
+    DELETE FROM review WHERE review_idx = #{reviewIdx}
+  </delete>
+
+
+</mapper>
